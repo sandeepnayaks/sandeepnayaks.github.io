@@ -11,7 +11,7 @@ layout: feed
  <id>http://sandeepnayaks.github.io/blog</id>
  <author>
    <name>Sandeep S</name>
-   <email>sndpnayak.30@gmail.com</email>
+  <email>[REDACTED]</email>
  </author>
 
  {% for post in site.posts %}
