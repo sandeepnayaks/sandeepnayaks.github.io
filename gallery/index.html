@@ -1,35 +1,20 @@
 ---
-layout: default
-title: My Gallery
+layout: site
+title: Gallery
+description: A small collection of personal photos.
 ---
 
+<header class="page-intro">
+  <div class="eyebrow">Gallery</div>
+  <h1>Moments beyond the screen.</h1>
+  <p>A few personal snapshots from past years.</p>
+</header>
 
-<div class="gallery">
-  <a target="_blank" href="img1.JPG">
-    <img src="img1.JPG" alt="sandeep sheni friends" width="600" height="400">
-  </a>
-  <div class="desc">With Friends 2017</div>
-</div>
-
-<div class="gallery">
-  <a target="_blank" href="img2.JPG">
-    <img src="img2.JPG" alt="sandeep sheni" width="600" height="400">
-  </a>
-  <div class="desc">Me  2017</div>
-</div>
-
-<div class="gallery">
-  <a target="_blank" href="img3.JPG">
-    <img src="img3.JPG" alt="sandeep friends" width="600" height="400">
-  </a>
-  <div class="desc">Photo Session 2K19 with Friends</div>
-</div>
-
-<div class="gallery">
-  <a target="_blank" href="img4.JPG">
-    <img src="img4.JPG" alt="sandeep sheni" width="600" height="400" data-rotate="90">
-  </a>
-  <div class="desc">PhotoSession</div>
-</div>
+<section class="gallery-grid" aria-label="Photo gallery">
+  <figure class="gallery-item"><img src="{{ '/gallery/img1.JPG' | relative_url }}" alt="Sandeep with friends" loading="lazy"><figcaption>With friends · 2017</figcaption></figure>
+  <figure class="gallery-item"><img src="{{ '/gallery/img2.JPG' | relative_url }}" alt="Sandeep, 2017" loading="lazy"><figcaption>2017</figcaption></figure>
+  <figure class="gallery-item"><img src="{{ '/gallery/img3.JPG' | relative_url }}" alt="Photo session with friends" loading="lazy"><figcaption>Photo session · 2019</figcaption></figure>
+  <figure class="gallery-item"><img src="{{ '/gallery/img4.JPG' | relative_url }}" alt="Personal photo" loading="lazy"><figcaption>Personal photo</figcaption></figure>
+</section>
 
 
