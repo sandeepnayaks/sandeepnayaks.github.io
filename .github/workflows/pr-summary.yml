@@ -70,7 +70,6 @@ jobs:
           temp = Path(os.environ["RUNNER_TEMP"])
           diff = (temp / "pr.diff").read_text(encoding="utf-8", errors="replace")
           config = {
-              "model": "gpt-4.1",
               "messages": [
                   {
                       "role": "system",
@@ -101,6 +100,8 @@ jobs:
         with:
           prompt-file: ${{ runner.temp }}/pr-summary.prompt.yml
           token: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          # Let Copilot CLI choose a model available to this account.
+          model: ''
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
 
