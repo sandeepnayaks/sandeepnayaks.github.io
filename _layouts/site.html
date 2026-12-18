@@ -76,29 +76,6 @@
       var year = document.getElementById('current-year');
       if (year) year.textContent = new Date().getFullYear();
 
-      var form = document.getElementById('ask-form');
-      if (form) {
-        var message = document.getElementById('ask-message');
-        var counter = document.getElementById('word-count');
-        var submit = document.getElementById('ask-submit');
-        var recipient = 'sndpnayak.30@gmail.com';
-        function words(value) {
-          var trimmed = value.trim();
-          return trimmed ? trimmed.split(/\s+/).length : 0;
-        }
-        message.addEventListener('input', function () {
-          var count = words(message.value);
-          counter.textContent = count + ' / 100 words';
-          submit.disabled = count === 0 || count > 100;
-        });
-        form.addEventListener('submit', function (event) {
-          event.preventDefault();
-          var body = message.value.trim();
-          var count = words(body);
-          if (!count || count > 100) return;
-          window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent('Message from your website') + '&body=' + encodeURIComponent(body);
-        });
-      }
     })();
   </script>
 </body>
