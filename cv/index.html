@@ -1,56 +1,33 @@
 ---
-layout: default
-title: CV of Sandeep S
+layout: site
+title: Resume
+description: Sandeep Nayak’s software development resume, education, and technical toolkit.
 ---
 
-	<div class="cv">
-		<a href="../resume.pdf" class="download" title="Download CV as PDF">Download CV</a>			
-					<h1>Sandeep S</h1>
-					<address>
-					<strong>Address:</strong> [REDACTED]<br>
-					<abbr title="phone">Ph:</abbr> +91 **********<br>
-					<span class="obfuscate">[REDACTED]</span>
-					</address>
-					<section aria-labelledby="ask-heading" class="ask-form">
-						<h2 id="ask-heading">Ask me anything</h2>
-						<p>Send a message of up to 100 words. Submitting opens your email app so you can send it.</p>
-						<form id="ask-form">
-							<label for="ask-message">Your message</label><br>
-							<textarea id="ask-message" name="message" rows="5" required aria-describedby="word-count" style="width:100%;max-width:600px;"></textarea><br>
-							<span id="word-count" aria-live="polite">0 / 100 words</span><br>
-							<button id="ask-submit" type="submit" disabled>Submit</button>
-						</form>
-					</section>
-					<script>
-						(function () {
-							const form = document.getElementById('ask-form');
-							const message = document.getElementById('ask-message');
-							const count = document.getElementById('word-count');
-							const submit = document.getElementById('ask-submit');
-							const recipient = 'sndpnayak.30@gmail.com';
-
-							function wordCount(value) {
-								const trimmed = value.trim();
-								return trimmed ? trimmed.split(/\s+/).length : 0;
-							}
-
-							message.addEventListener('input', function () {
-								const words = wordCount(message.value);
-								count.textContent = words + ' / 100 words';
-								submit.disabled = words === 0 || words > 100;
-							});
-
-							form.addEventListener('submit', function (event) {
-								event.preventDefault();
-								if (wordCount(message.value) > 100 || wordCount(message.value) === 0) return;
-								const subject = encodeURIComponent('Message from your website');
-								window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + encodeURIComponent(message.value.trim());
-							});
-						})();
-					</script>
-			  <script type="text/javascript" src="https://platform.linkedin.com/badges/js/profile.js" async defer></script><div class="LI-profile-badge"  data-version="v1" data-size="medium" data-locale="en_US" data-type="horizontal" data-theme="dark" data-vanity="sandeep-sheni"><a class="LI-simple-link" href='https://in.linkedin.com/in/sandeep-sheni?trk=profile-badge'>Sandeep Sheni</a></div>
-
-					
-
-
+<header class="page-intro">
+	<div class="eyebrow">Resume</div>
+	<h1>Sandeep Nayak</h1>
+	<p>Software developer working across web interfaces, application logic, and data. Based in India.</p>
+	<div class="hero-actions">
+		<a class="button button-primary" href="https://www.linkedin.com/in/sandeep-sheni" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+		<a class="button" href="https://github.com/sandeepnayaks" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
 	</div>
+</header>
+
+<section class="section prose">
+	<h2>Profile</h2>
+	<p>Computer science graduate with project experience building web applications, database-backed tools, and a computer-vision prototype. Interested in full-stack development and creating software that is useful, maintainable, and straightforward to use.</p>
+	<h2>Technical toolkit</h2>
+	<ul>
+		<li><strong>Frontend:</strong> JavaScript, TypeScript, Angular, HTML, CSS, Bootstrap</li>
+		<li><strong>Backend:</strong> Python, Django, Java, Spring Boot</li>
+		<li><strong>Data and other:</strong> MySQL, MariaDB, OpenCV, C, C++</li>
+	</ul>
+	<h2>Education</h2>
+</section>
+
+<section class="section timeline" aria-label="Education history">
+	<article class="timeline-item"><h3>B.E. in Computer Science</h3><p>Canara Engineering College · 2015–2019 · 7.74 CGPA</p></article>
+	<article class="timeline-item"><h3>Pre-university · PCMC</h3><p>Canara PU College · 2013–2015</p></article>
+	<article class="timeline-item"><h3>SSLC</h3><p>SSHS Sheni · 2003–2013</p></article>
+</section>

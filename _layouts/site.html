@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | default: 'Portfolio of Sandeep Nayak — software developer building thoughtful web experiences and backend systems.' | escape }}">
+  <meta name="theme-color" content="#0b1020">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.name | default: 'Sandeep Nayak' | escape }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/css/portfolio.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Sandeep Nayak home"><span class="brand-mark">SN</span><span>Sandeep Nayak</span></a>
+      <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}#work">Work</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cv/' | relative_url }}">Resume</a>
+        <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
+        <a class="nav-contact" href="{{ '/' | relative_url }}#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><span aria-hidden="true">◐</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="{{ '/' | relative_url }}"><span class="brand-mark">SN</span><span>Sandeep Nayak</span></a>
+      <p>Designed with care. Built for the web.</p>
+      <div class="footer-links">
+        <a href="https://github.com/sandeepnayaks" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/sandeep-sheni" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+      <small>© <span id="current-year">2026</span> Sandeep Nayak</small>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeButton = document.querySelector('.theme-toggle');
+      var menuButton = document.querySelector('.menu-toggle');
+      var nav = document.querySelector('.site-nav');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('portfolio-theme'); } catch (error) {}
+      root.dataset.theme = savedTheme || 'dark';
+
+      themeButton.addEventListener('click', function () {
+        var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = nextTheme;
+        try { localStorage.setItem('portfolio-theme', nextTheme); } catch (error) {}
+      });
+
+      menuButton.addEventListener('click', function () {
+        var isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        nav.classList.toggle('is-open', !isOpen);
+      });
+
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('a')) {
+          menuButton.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('is-open');
+        }
+      });
+
+      var year = document.getElementById('current-year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      var form = document.getElementById('ask-form');
+      if (form) {
+        var message = document.getElementById('ask-message');
+        var counter = document.getElementById('word-count');
+        var submit = document.getElementById('ask-submit');
+        var recipient = 'sndpnayak.30@gmail.com';
+        function words(value) {
+          var trimmed = value.trim();
+          return trimmed ? trimmed.split(/\s+/).length : 0;
+        }
+        message.addEventListener('input', function () {
+          var count = words(message.value);
+          counter.textContent = count + ' / 100 words';
+          submit.disabled = count === 0 || count > 100;
+        });
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var body = message.value.trim();
+          var count = words(body);
+          if (!count || count > 100) return;
+          window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent('Message from your website') + '&body=' + encodeURIComponent(body);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
