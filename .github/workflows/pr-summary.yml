@@ -1,9 +1,7 @@
 name: AI pull request summary
 
 on:
-  # This workflow only checks out the trusted base revision below. Do not change
-  # that checkout to the PR head when using pull_request_target and repository secrets.
-  pull_request_target:
+  pull_request:
     branches:
       - master
     types:
@@ -26,7 +24,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
         with:
-          # Never check out or execute code supplied by the PR in this privileged workflow.
+          # Only the base revision is needed; the PR diff is fetched separately.
           ref: ${{ github.event.pull_request.base.sha }}
 
       - name: Set up Node.js
