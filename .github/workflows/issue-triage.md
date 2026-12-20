@@ -10,7 +10,7 @@ on:
         type: string
 permissions:
   issues: read
-  copilot-requests: write
+  copilot-requests: none
 engine: copilot
 tools:
   github:
