@@ -12,6 +12,7 @@ permissions:
   issues: read
   copilot-requests: none
 engine: copilot
+model-routing: false
 tools:
   github:
     toolsets: [issues]
