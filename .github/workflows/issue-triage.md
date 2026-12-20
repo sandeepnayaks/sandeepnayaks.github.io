@@ -12,7 +12,6 @@ permissions:
   issues: read
   copilot-requests: write
 engine: copilot
-model: router
 tools:
   github:
     toolsets: [issues]
