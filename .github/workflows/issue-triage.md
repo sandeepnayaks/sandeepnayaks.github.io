@@ -10,8 +10,9 @@ on:
         type: string
 permissions:
   issues: read
-  copilot-requests: none
+  copilot-requests: write
 engine: copilot
+model: gpt-4.1
 model-routing: false
 tools:
   github:
